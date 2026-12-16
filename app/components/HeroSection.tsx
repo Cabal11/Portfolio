@@ -3,19 +3,38 @@
 import Image from 'next/image';
 
 export default function HeroSection() {
-	return (
-		<section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
-			<div className="text-center">
-				<div className="mb-6 sm:mb-8">
-					<Image src="/images/perfil.jpg" alt="Profile Picture" width={120} height={120} className="rounded-full mx-auto border-4 border-gray-700 shadow-lg" />
-				</div>
-				<h1 className="text-3xl sm:text-4xl font-bold text-white mb-3 sm:mb-4">Christopher</h1>
-				<p className="text-lg sm:text-xl text-gray-300 mb-6 sm:mb-8">Junior Backend Developer</p>
-				<p className="text-gray-400 max-w-2xl mx-auto text-sm sm:text-base px-4">
-					Desarrollador backend en constante crecimiento, enfocado en crear sistemas y APIs escalables, eficientes y bien estructurados. Apasionado por entender a fondo cómo funcionan las tecnologías, con un enfoque autodidacta que impulsa mi aprendizaje continuo. Actualmente fortaleciendo mi inglés y siempre en búsqueda de nuevos desafíos que me permitan mejorar mis habilidades y aportar soluciones sólidas.
+  return (
+    // Sin fondo propio: el fondo lo da el body. Un degradado azul muy tenue arriba da profundidad.
+    <section className="section bg-[radial-gradient(ellipse_at_top,color-mix(in_oklab,var(--accent)_10%,transparent),transparent_60%)] py-16 sm:py-24">
+      <div className="mx-auto max-w-3xl text-center">
+        {/* Medallón: la foto "incrustada" en un bisel elevado */}
+        <div className="card mx-auto mb-8 w-fit rounded-full p-1.5 sm:mb-10">
+          <Image
+            src="/images/perfil.jpg"
+            alt="Profile Picture"
+            width={120}
+            height={120}
+            priority // está arriba del todo: que cargue primero
+            className="rounded-full [box-shadow:var(--shadow-inset)]"
+          />
+        </div>
 
-				</p>
-			</div>
-		</section>
-	);
+        <h1 className="text-4xl text-fg sm:text-5xl">Christopher</h1>
+
+        {/* El cargo como etiqueta hundida, en tipografía mono */}
+        <p className="mt-4 mb-8 sm:mb-10">
+          <span className="chip">Junior Backend Developer</span>
+        </p>
+
+        <p className="mx-auto max-w-2xl text-sm leading-relaxed text-pretty text-muted sm:text-base">
+          Desarrollador backend en constante crecimiento, enfocado en crear
+          sistemas y APIs escalables, eficientes y bien estructurados.
+          Apasionado por entender a fondo cómo funcionan las tecnologías, con un
+          enfoque autodidacta que impulsa mi aprendizaje continuo. Actualmente
+          fortaleciendo mi inglés y siempre en búsqueda de nuevos desafíos que
+          me permitan mejorar mis habilidades y aportar soluciones sólidas.
+        </p>
+      </div>
+    </section>
+  );
 }

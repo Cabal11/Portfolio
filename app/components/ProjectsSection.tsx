@@ -1,138 +1,136 @@
 import Image from "next/image";
+import type { IconType } from "react-icons";
 import { FaYoutube } from "react-icons/fa";
+
+type ProjectLink = {
+  label: string;
+  href: string;
+  icon?: IconType;
+  primary?: boolean; // la acción principal usa el botón azul
+};
+
+type Project = {
+  title: string;
+  description: string;
+  image: string;
+  alt: string;
+  inProgress?: boolean;
+  links: ProjectLink[];
+};
+
+// Para agregar un proyecto nuevo, solo agregar otro objeto a esta lista
+const projects: Project[] = [
+  {
+    title:
+      "App web de comercialización de la matricula del colegio Bocas de Nosara",
+    description:
+      "Aplicación web diseñada para brindar información actualizada sobre la institución y sus requisitos de acceso. Desarrollada con Next.js en el frontend y Node.js con Express en el backend, implementando APIs seguras con JWT y CORS, y utilizando MySQL como base de datos.",
+    image: "/images/proyecto-uni.png",
+    alt: "Proyecto Uni",
+    links: [
+      {
+        label: "Ver proyecto frontend →",
+        href: "https://github.com/Cabal11/colegio-app.git",
+      },
+      {
+        label: "Ver proyecto backend →",
+        href: "https://github.com/Cabal11/backend-nodejs.git",
+      },
+      {
+        label: "Video de YouTube",
+        href: "https://youtu.be/c5q96sbK7W0",
+        icon: FaYoutube,
+      },
+    ],
+  },
+  {
+    title: "Sistema de gestión de pagos y servicios",
+    description:
+      "Aplicación web full-stack para gestionar pagos, contratos y servicios, incluyendo historial de transacciones, edición y eliminación de registros. Construida como un monorepo con Next.js en el frontend y Node.js/Express.js en el backend, utilizando Zod para validaciones y una API REST para la comunicación entre cliente y servidor.",
+    image: "/images/registro.png",
+    alt: "Registro contratos",
+    inProgress: true,
+    links: [
+      {
+        label: "Ver Live Demo →",
+        href: "https://pagosmensualesgestor.netlify.app/dashboard",
+        primary: true,
+      },
+      {
+        label: "Ver github →",
+        href: "https://github.com/Cabal11/gestor-recibos.git",
+      },
+      {
+        label: "Ver API Docs →",
+        href: "https://gestor-recibos.onrender.com/docs",
+      },
+    ],
+  },
+];
 
 export default function ProjectsSection() {
   return (
-    <section className="py-12 sm:py-20">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-xl sm:text-2xl font-bold text-white mb-6 sm:mb-8 text-center">
+    <section className="section py-16 sm:py-24">
+      <div className="mx-auto max-w-4xl">
+        <h2 className="mb-10 text-center text-2xl text-fg sm:text-3xl">
           Proyectos
         </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
-          {/* Proyecto 1 */}
-          <div className="bg-gray-800 rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
-            <div className="aspect-video bg-gray-700 relative">
-              <Image
-                src={`/images/proyecto-uni.png`}
-                alt={`Proyecto Uni`}
-                fill
-                className="object-cover"
-              />
-            </div>
-            <div className="p-4 sm:p-6">
-              <h3 className="text-base sm:text-lg font-semibold text-white mb-2">
-                App web de comercialización de la matricula del colegio Bocas de
-                Nosara
-              </h3>
-              <p className="text-sm sm:text-base text-gray-300 mb-4">
-                Aplicación web diseñada para brindar información actualizada
-                sobre la institución y sus requisitos de acceso. Desarrollada
-                con Next.js en el frontend y Node.js con Express en el backend,
-                implementando APIs seguras con JWT y CORS, y utilizando MySQL
-                como base de datos.
-              </p>
-              <div className="flex gap-2">
-                <a
-                  href="https://github.com/Cabal11/colegio-app.git"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-blue-400 hover:text-blue-300 font-medium text-sm sm:text-base"
-                >
-                  Ver proyecto frontend →
-                </a>
-                <a
-                  href="https://github.com/Cabal11/backend-nodejs.git"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-blue-400 hover:text-blue-300 font-medium text-sm sm:text-base"
-                >
-                  Ver proyecto backend →
-                </a>
-                <a
-                  href="https://youtu.be/c5q96sbK7W0"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-blue-400 hover:text-blue-300 font-medium text-sm sm:text-base"
-                >
-                  <FaYoutube className="inline mr-2" />
-                  Video de YouTube
-                </a>
-              </div>
-            </div>
-          </div>
 
-          {/* Proyecto 2 */}
-          <div className="bg-gray-800 rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
-            <div className="aspect-video bg-gray-700 relative">
-              <Image
-                src={`/images/registro.png`}
-                alt={`Registro contratos`}
-                fill
-                className="object-cover"
-              />
-            </div>
-            <div className="p-4 sm:p-6">
-              <h3 className="text-base sm:text-lg font-semibold text-white mb-2">
-                Sistema de gestión de pagos y servicios
-              </h3>
-              <p className="text-sm sm:text-base text-gray-300 mb-4">
-                Aplicación web full-stack para gestionar pagos, contratos y
-                servicios, incluyendo historial de transacciones, edición y
-                eliminación de registros. Construida como un monorepo con
-                Next.js en el frontend y Node.js/Express.js en el backend,
-                utilizando Zod para validaciones y una API REST para la
-                comunicación entre cliente y servidor.
-                <strong> Actualmente en desarrollo.</strong>
-              </p>
-              <div className="flex gap-2">
-                <a
-                  href="https://pagosmensualesgestor.netlify.app/dashboard"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-blue-400 hover:text-blue-300 font-medium text-sm sm:text-base"
-                >
-                  Ver Live Demo →
-                </a>
-                <a
-                  href="https://github.com/Cabal11/gestor-recibos.git"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-blue-400 hover:text-blue-300 font-medium text-sm sm:text-base"
-                >
-                  Ver github →
-                </a>
-                <a
-                  href="https://gestor-recibos.onrender.com/docs"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-blue-400 hover:text-blue-300 font-medium text-sm sm:text-base"
-                >
-                  Ver API Docs →
-                </a>
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8">
+          {projects.map((project) => (
+            <article key={project.title} className="card flex flex-col p-2">
+              {/* Imagen enmarcada: el overlay de sombra interior la hunde en el marco */}
+              <div className="relative aspect-video overflow-hidden rounded-md bg-bg">
+                <Image
+                  src={project.image}
+                  alt={project.alt}
+                  fill
+                  sizes="(min-width: 640px) 50vw, 100vw"
+                  className="object-cover"
+                />
+                <div className="pointer-events-none absolute inset-0 [box-shadow:inset_0_0_0_1px_rgb(255_255_255/0.06),inset_0_2px_8px_rgb(0_0_0/0.4)]" />
               </div>
-            </div>
-          </div>
+
+              <div className="flex flex-1 flex-col p-4 sm:p-6">
+                <h3 className="mb-2 text-base font-semibold text-fg sm:text-lg">
+                  {project.title}
+                </h3>
+                <p className="flex-1 text-sm leading-relaxed text-muted sm:text-base">
+                  {project.description}
+                </p>
+
+                {project.inProgress && (
+                  <p className="mt-4">
+                    <span className="chip gap-1.5">
+                      <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                      Actualmente en desarrollo
+                    </span>
+                  </p>
+                )}
+
+                {/* mt-auto + flex-1 arriba: los botones quedan alineados abajo en ambas tarjetas */}
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {project.links.map((link) => {
+                    const Icon = link.icon;
+                    return (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`${link.primary ? "btn" : "btn-ghost"} px-3.5 py-2 text-[13px]`}
+                      >
+                        {Icon && <Icon aria-hidden />}
+                        {link.label}
+                      </a>
+                    );
+                  })}
+                </div>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>
   );
-}
-
-{
-  /* {[1, 2, 3, 4].map((project) => (
-						<div key={project} className="bg-gray-800 rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
-							<div className="aspect-video bg-gray-700 relative">
-								<Image src={`/images/code.jpg`} alt={`Project ${project}`} fill className="object-cover" />
-							</div>
-							<div className="p-4 sm:p-6">
-								<h3 className="text-base sm:text-lg font-semibold text-white mb-2">Project Title {project}</h3>
-								<p className="text-sm sm:text-base text-gray-300 mb-4">A brief description of the project and the technologies used in its development.</p>
-								<div className="flex gap-2">
-									<a href="#" className="text-blue-400 hover:text-blue-300 font-medium text-sm sm:text-base">
-										View Project →
-									</a>
-								</div>
-							</div>
-						</div>
-					))} */
 }

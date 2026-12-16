@@ -1,6 +1,4 @@
 export default function SkillsSection() {
-  // const skills = ['JavaScript - Básico/Intermedio', 'TypeScript - Aprendiendo', 'React - Básico/Intermedio', 'Node.js - Básico/Intermedio', 'Next.js Básico', 'MySQL Intermedio', 'Git'];
-
   const skills = [
     // Frontend
     { name: "JavaScript", category: "Frontend" },
@@ -24,27 +22,29 @@ export default function SkillsSection() {
   const categories = [...new Set(skills.map((skill) => skill.category))];
 
   return (
-    <section className="bg-gray-800 py-12 sm:py-20">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-xl sm:text-2xl font-bold text-white mb-6 sm:mb-8 text-center">
+    // Franja un tono más clara que el fondo, con filos arriba y abajo para separarla de las otras secciones
+    <section className="section border-y border-border bg-bg-elevated py-16 sm:py-24">
+      <div className="mx-auto max-w-4xl">
+        <h2 className="mb-10 text-center text-2xl text-fg sm:text-3xl">
           Skills & Technologies
         </h2>
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
-          {categories.map((category) => (
-            <div key={category}>
-              <h2 className="text-gray-300 p-4 sm:p-6 rounded-lg shadow-sm text-center">
-                {category}
-              </h2>
 
-              <div className="bg-gray-700 p-4 sm:p-6 rounded-lg shadow-sm text-center hover:shadow-md transition-shadow hover:shadow-gray-500 text-sm sm:text-base text-gray-200">
+        {/* 4 categorías: en 2 columnas quedan en una cuadrícula de 2x2 */}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
+          {categories.map((category) => (
+            <div key={category} className="card p-6">
+              <h3 className="mb-4 text-sm font-semibold text-fg">{category}</h3>
+
+              {/* Una sola lista por categoría, con un <li> por tecnología */}
+              <ul className="flex flex-wrap gap-2">
                 {skills
                   .filter((skill) => skill.category === category)
                   .map((skill) => (
-                    <ul key={category}>
-                      <li>{skill.name}</li>
-                    </ul>
+                    <li key={skill.name} className="chip text-sm text-fg">
+                      {skill.name}
+                    </li>
                   ))}
-              </div>
+              </ul>
             </div>
           ))}
         </div>

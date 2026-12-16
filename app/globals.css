@@ -1,70 +1,273 @@
+/* app/globals.css — Tailwind CSS 4 */
 @import "tailwindcss";
 
-@layer base {
-  button:not(:disabled),
-  [role="button"]:not(:disabled) {
-    cursor: pointer;
-  }
-}
+/* ------------------------------------------------------------------ */
+/* 1. TOKENS: paleta, sombras y movimiento                             */
+/* ------------------------------------------------------------------ */
+:root {
+  color-scheme: dark;
 
-@custom-variant dark (&:is(.dark *));
+  /* Paleta */
+  --bg: #0f0f0f;
+  --bg-elevated: #151515;
+  --fg: #f0f0f0;
+  --muted: #8a8a8a; /* un poco más claro que #737373 para cumplir contraste AA */
+  --accent: #3b82f6; /* detalles, enlaces, brillos */
+  --accent-strong: #2563eb; /* fondo de botones (texto blanco legible) */
+  --card: #1e1e1e;
+  --card-top: #232323; /* parte alta de las superficies: simula luz cenital */
+  --border: #2a2a2a;
+  --radius: 8px;
+
+  /* Realismo táctil: una superficie "elevada" tiene
+     - un filo de luz arriba (inset claro)
+     - una sombra de contacto abajo (inset oscuro + sombra corta)
+     - una sombra ambiental larga y suave */
+  --shadow-raised:
+    inset 0 1px 0 rgb(255 255 255 / 0.06), inset 0 -1px 0 rgb(0 0 0 / 0.35),
+    0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -8px rgb(0 0 0 / 0.5);
+  --shadow-raised-hover:
+    inset 0 1px 0 rgb(255 255 255 / 0.08), inset 0 -1px 0 rgb(0 0 0 / 0.35),
+    0 2px 4px rgb(0 0 0 / 0.4), 0 16px 32px -8px rgb(0 0 0 / 0.6);
+  /* Presionado o hundido: la sombra pasa al interior */
+  --shadow-pressed:
+    inset 0 2px 6px rgb(0 0 0 / 0.5), inset 0 0 0 1px rgb(0 0 0 / 0.2),
+    0 1px 0 rgb(255 255 255 / 0.04);
+  --shadow-inset:
+    inset 0 1px 3px rgb(0 0 0 / 0.5), 0 1px 0 rgb(255 255 255 / 0.04);
+
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-fg: var(--fg);
   --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
   --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  --color-border: var(--border);
+
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* ------------------------------------------------------------------ */
+/* 3. BASE                                                             */
+/* ------------------------------------------------------------------ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    line-height: 1.6;
+  }
+
+  /* Grano muy sutil sobre toda la página: da textura de material. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--accent) 35%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
 }
 
 
-
-/* Tonos azules */
-
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
+@layer components {
+  .section {
+    padding: 4rem 1rem;
   }
-  body {
-    @apply bg-background text-foreground;
+
+  @media (min-width: 768px) {
+    .section {
+      padding: 6rem 1.5rem;
+    }
   }
-  html {
-    @apply font-sans;
+
+
+  .wrap {
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+
+  /* Superficie elevada (estática) */
+  .card {
+    position: relative;
+    background: linear-gradient(180deg, var(--card-top), var(--card));
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-raised);
+  }
+
+  /* Solo para tarjetas clicables: se levantan al pasar y se hunden al presionar. */
+  .card-interactive {
+    cursor: pointer;
+    transition:
+      transform 150ms var(--ease),
+      box-shadow 150ms var(--ease);
+  }
+  .card-interactive:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-raised-hover);
+  }
+  .card-interactive:active {
+    transform: translateY(1px);
+    box-shadow: var(--shadow-pressed);
+  }
+
+  /* Filo de luz azul en el borde superior (versión fina de tu borde de 3px) */
+  .card-accent::before {
+    content: "";
+    position: absolute;
+    inset: 0 12px auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: 0.7;
+  }
+
+  /* Botón principal */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #fff;
+    cursor: pointer;
+    background: linear-gradient(180deg, var(--accent-strong), #1d4ed8);
+    border: 1px solid #1e40af;
+    border-radius: var(--radius);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.25), 0 1px 2px rgb(0 0 0 / 0.5),
+      0 6px 16px -6px color-mix(in oklab, var(--accent) 60%, transparent);
+    transition:
+      transform 120ms var(--ease),
+      box-shadow 120ms var(--ease),
+      filter 120ms var(--ease);
+  }
+  .btn:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+  }
+  .btn:active {
+    filter: brightness(0.95);
+    transform: translateY(1px);
+    box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.35);
+  }
+
+  /* Botón secundario: misma física, sin color */
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--fg);
+    cursor: pointer;
+    background: linear-gradient(180deg, var(--card-top), var(--card));
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-raised);
+    transition:
+      transform 120ms var(--ease),
+      box-shadow 120ms var(--ease);
+  }
+  .btn-ghost:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-raised-hover);
+  }
+  .btn-ghost:active {
+    transform: translateY(1px);
+    box-shadow: var(--shadow-pressed);
+  }
+
+  /* Etiqueta hundida (tecnologías, estados) */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.65rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    box-shadow: var(--shadow-inset);
+  }
+
+  .shadow-elevated {
+    box-shadow:
+      0 10px 25px -5px rgb(0 0 0 / 0.3), 0 8px 10px -6px rgb(0 0 0 / 0.2);
+  }
+
+  /* Aparición al hacer scroll */
+  .in-view {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+      opacity 400ms ease,
+      transform 400ms ease;
+  }
+  .in-view.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Sin movimiento para quien lo tiene desactivado en su sistema */
+  @media (prefers-reduced-motion: reduce) {
+    .card-interactive,
+    .btn,
+    .btn-ghost,
+    .in-view {
+      transition: none;
+    }
+    .card-interactive:hover,
+    .card-interactive:active,
+    .btn:hover,
+    .btn:active,
+    .btn-ghost:hover,
+    .btn-ghost:active {
+      transform: none;
+    }
+    .in-view {
+      opacity: 1;
+      transform: none;
+    }
   }
 }

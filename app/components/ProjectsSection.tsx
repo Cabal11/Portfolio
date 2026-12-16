@@ -29,6 +29,11 @@ const projects: Project[] = [
     alt: "Proyecto Uni",
     links: [
       {
+        label: "Ver Live demo →",
+        href: "https://colegio-nosara.vercel.app/",
+        primary: true,
+      },
+      {
         label: "Ver proyecto frontend →",
         href: "https://github.com/Cabal11/colegio-app.git",
       },
@@ -46,14 +51,13 @@ const projects: Project[] = [
   {
     title: "Sistema de gestión de pagos y servicios",
     description:
-      "Aplicación web full-stack para gestionar pagos, contratos y servicios, incluyendo historial de transacciones, edición y eliminación de registros. Construida como un monorepo con Next.js en el frontend y Node.js/Express.js en el backend, utilizando Zod para validaciones y una API REST para la comunicación entre cliente y servidor.",
-    image: "/images/registro.png",
+      "Aplicación web fullstack para gestionar pagos y contratos de servicios, con registro, edición, eliminación e historial de pagos. Incluye un dashboard con resúmenes financieros mensuales, autenticación segura y validaciones robustas. Desarrollada con Next.js, Node.js, Express y PostgreSQL.",
+    image: "/images/login-recibos.png",
     alt: "Registro contratos",
-    inProgress: true,
     links: [
       {
         label: "Ver Live Demo →",
-        href: "https://pagosmensualesgestor.netlify.app/dashboard",
+        href: "https://gestor-recibos.vercel.app/",
         primary: true,
       },
       {
@@ -62,7 +66,7 @@ const projects: Project[] = [
       },
       {
         label: "Ver API Docs →",
-        href: "https://gestor-recibos.onrender.com/docs",
+        href: "https://demo-app-recibos.onrender.com/docs",
       },
     ],
   },

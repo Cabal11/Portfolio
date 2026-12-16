@@ -36,7 +36,7 @@ export default function ContactSection() {
               Ponte en contacto
             </a>
             <a
-              href="/docs/cv_portfolio.pdf"
+              href="/docs/Christopher-CV.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="btn-ghost"
@@ -58,7 +58,7 @@ export default function ContactSection() {
               <FaGithub aria-hidden className="h-5 w-5" />
             </a>
             <a
-              href="https://www.linkedin.com/in/christopher-valerin-418b0b173/"
+              href="https://www.linkedin.com/in/christopher-crc"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"

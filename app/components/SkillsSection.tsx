@@ -1,22 +1,36 @@
 export default function SkillsSection() {
   const skills = [
-    // Frontend
-    { name: "JavaScript", category: "Frontend" },
-    { name: "TypeScript", category: "Frontend" },
-    { name: "HTML / CSS", category: "Frontend" },
-    { name: "Next.js", category: "Frontend" },
+    //Languages
+    {name: "TypeScript", category: "Languages"},
+    {name: "JavaScript (ES6+)", category: "Languages"},
+    {name: "SQL", category: "Languages"},
+    {name: "HTML5", category: "Languages"},
+    {name: "CSS3", category: "Languages"},
 
-    // Backend
+    // Frontend
+    { name: "Next.js", category: "Frontend" },
+    { name: "React", category: "Frontend" },
+    { name: "TanStack Query", category: "Frontend" },
+    { name: "Zod", category: "Frontend" },
+
+    // Backend & APIS
     { name: "Node.js", category: "Backend" },
     { name: "Express.js", category: "Backend" },
-    { name: "C#", category: "Backend" },
     { name: "REST APIs", category: "Backend" },
+    { name: "Better Auth", category: "Backend" },
+    { name: "JWT", category: "Backend" },
+    { name: "Swagger", category: "Backend" },
+    { name: "Scalar", category: "Backend" },
 
     // Database
-    { name: "MySQL / SQL", category: "Database" },
+    { name: "MySQL", category: "Database" },
+    { name: "Postgresql", category: "Database" },
+    { name: "Prisma ORM", category: "Database" },
 
-    // Tools & Workflow
-    { name: "Git / GitHub", category: "Tools & Workflow" },
+    // Tools, workflow & testinf
+    { name: "Git / GitHub", category: "Tools, Testing & Workflow" },
+    { name: "Vitest", category: "Tools, Testing & Workflow" },
+    { name: "Supertest", category: "Tools, Testing & Workflow" },
   ];
 
   const categories = [...new Set(skills.map((skill) => skill.category))];
